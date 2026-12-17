@@ -4,6 +4,7 @@ import {
   getConferenceById,
   createConference,
   updateConference,
+  translateError,
 } from "../../../service/Api-conf.js";
 import { useAuth } from "../../Authentification/AuthContext/AuthContext.jsx";
 import NotFound from "../../Not-found/Not-found.jsx";
@@ -83,7 +84,7 @@ export default function AdminConfEdit() {
       else if (err.status === 422) {
         // details : [{ field, message }] -> { field: message }
         const errors = {};
-        err.details.forEach((d) => (errors[d.field] = d.message));
+        err.details.forEach((d) => (errors[d.field] = translateError(d.message)));
         setFieldErrors(errors);
       } else if (!err.status)
         setError("Serveur injoignable, réessayer plus tard");

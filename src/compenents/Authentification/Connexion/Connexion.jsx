@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { useAuth } from "../AuthContext/AuthContext.jsx";
 import { useNavigate } from "react-router-dom";
-import { login, signup } from "../../../service/Api-conf.js";
+import { login, signup, translateError } from "../../../service/Api-conf.js";
 import "./Connexion.css";
 
 export default function Connexion() {
@@ -68,12 +68,17 @@ export default function Connexion() {
   );
 }
 
+// Noms français des champs pour les messages de validation
+const FIELD_NAMES = { id: "Identifiant", password: "Mot de passe" };
+
 // Transforme l'erreur en message lisible
 function getErrorMessage(err) {
   if (!err.status) return "Serveur injoignable, réessayer plus tard";
   if (err.status === 401) return "Identifiant ou mot de passe incorrect";
   if (err.status === 409) return "Identifiant déjà utilisé";
   if (err.status === 422)
-    return err.details?.map((d) => `${d.field} : ${d.message}`).join(", ");
+    return err.details
+      ?.map((d) => `${FIELD_NAMES[d.field] ?? d.field} : ${translateError(d.message)}`)
+      .join(", ");
   return `Erreur ${err.status} : ${err.message}`;
 }

@@ -12,7 +12,12 @@ function Layout() {
           CyberConf
         </Link>
         <nav className="layout-nav">
-          {isAdmin && <NavLink to="/admin/conferences">Admin</NavLink>}
+          {isAdmin && (
+            <>
+              <NavLink to="/admin/conferences">Admin conférences</NavLink>
+              <NavLink to="/admin/utilisateurs">Admin utilisateurs</NavLink>
+            </>
+          )}
           {token ? (
             <button type="button" onClick={logout}>
               Déconnexion

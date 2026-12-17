@@ -1,0 +1,71 @@
+.admin-users {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.admin-users h1 {
+  color: #005470;
+}
+
+/* permet de faire défiler le tableau sur petit écran sans casser la page */
+.admin-users-table {
+  overflow-x: auto;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.admin-users table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.admin-users th,
+.admin-users td {
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 1px solid #eee;
+}
+
+.admin-users th {
+  background: #005470;
+  color: #fff;
+}
+
+.admin-users tbody tr:last-child td {
+  border-bottom: none;
+}
+
+.admin-users em {
+  color: #777;
+  font-size: 0.85rem;
+}
+
+.admin-users select {
+  padding: 0.4rem 0.6rem;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font: inherit;
+}
+
+.admin-users select:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-users .success,
+.admin-users .error {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+}
+
+.admin-users .success {
+  background: #e6f4ea;
+  color: #1e6b34;
+}
+
+.admin-users .error {
+  background: #fdecea;
+  color: #b3261e;
+}

@@ -127,21 +127,34 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
       <fieldset>
         <legend>Intervenants</legend>
         {form.speakers.map((s, i) => (
-          <div key={i} className="speaker-row">
-            <input
-              placeholder="Prénom"
-              value={s.firstname}
-              onChange={(e) => changeSpeaker(i, "firstname", e.target.value)}
-            />
-            <input
-              placeholder="Nom"
-              value={s.lastname}
-              onChange={(e) => changeSpeaker(i, "lastname", e.target.value)}
-            />
-            {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
-            <button type="button" onClick={() => removeSpeaker(i)}>
-              Retirer
-            </button>
+          <div key={i}>
+            <div className="speaker-row">
+              <input
+                placeholder="Prénom"
+                value={s.firstname}
+                onChange={(e) => changeSpeaker(i, "firstname", e.target.value)}
+              />
+              <input
+                placeholder="Nom"
+                value={s.lastname}
+                onChange={(e) => changeSpeaker(i, "lastname", e.target.value)}
+              />
+              {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
+              <button type="button" onClick={() => removeSpeaker(i)}>
+                Retirer
+              </button>
+            </div>
+            {/* erreurs de l'API pour cet intervenant : clés "speakers.0.firstname" */}
+            {fieldErrors[`speakers.${i}.firstname`] && (
+              <small className="error">
+                Prénom : {fieldErrors[`speakers.${i}.firstname`]}
+              </small>
+            )}
+            {fieldErrors[`speakers.${i}.lastname`] && (
+              <small className="error">
+                Nom : {fieldErrors[`speakers.${i}.lastname`]}
+              </small>
+            )}
           </div>
         ))}
         <button type="button" className="add-speaker" onClick={addSpeaker}>

@@ -12,6 +12,7 @@ import Connexion from "./compenents/Authentification/Connexion/Connexion";
 import RequireAdmin from "./compenents/Authentification/RequireAdmin/RequireAdmin";
 import AdminConf from "./compenents/Admin-conf/AdminConf/AdminConf";
 import AdminConfEdit from "./compenents/Admin-conf/AdminConfEdit/AdminConfEdit";
+import AdminUtilisateurs from "./compenents/Admin-utilisiteur/AdminUtilisateurs/AdminUtilisateurs";
 
 const router = createBrowserRouter([
   {
@@ -26,7 +27,7 @@ const router = createBrowserRouter([
         element: <RequireAdmin />,
         children: [
           { path: "admin/conferences", element: <AdminConf /> },
-          { path: "admin/utilisateurs", element: <p>Admin utilisateurs</p> },
+          { path: "admin/utilisateurs", element: <AdminUtilisateurs /> },
           { path: "admin/conferences/:id", element: <AdminConfEdit /> },
           { path: "admin/conferences/nouvelle", element: <AdminConfEdit /> },
         ],

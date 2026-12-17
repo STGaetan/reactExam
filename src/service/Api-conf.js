@@ -49,6 +49,15 @@ async function post(path, body) {
   return data;
 }
 
+// L'API renvoie ses messages de validation en anglais : on les traduit ici, à un seul endroit.
+// Un message inconnu est affiché tel quel.
+export function translateError(message) {
+  if (/is required/.test(message)) return "Ce champ est obligatoire";
+  if (/not a valid date/.test(message)) return "Date invalide";
+  if (/must be one of/.test(message)) return "Valeur non autorisée";
+  return message;
+}
+
 export const login = (id, password) => post("/login", { id, password });
 export const signup = (id, password) => post("/signup", { id, password });
 
