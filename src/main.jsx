@@ -12,7 +12,7 @@ import Connexion from "./compenents/Authentification/Connexion/Connexion";
 import RequireAdmin from "./compenents/Authentification/RequireAdmin/RequireAdmin";
 import AdminConf from "./compenents/Admin-conf/AdminConf/AdminConf";
 import AdminConfEdit from "./compenents/Admin-conf/AdminConfEdit/AdminConfEdit";
-import AdminUtilisateurs from "./compenents/Admin-utilisiteur/AdminUtilisateurs";
+import AdminUtilisateurs from "./compenents/Admin-utilisateur/AdminUtilisateurs";
 
 const router = createBrowserRouter([
   {
