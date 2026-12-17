@@ -11,7 +11,13 @@ const EMPTY = {
   duration: "",
   mainColor: "#005470",
   secondaryColor: "#ffffff",
+  addressl1: "",
+  addressl2: "",
+  postalCode: "",
+  city: "",
+  coordinates: [], // non modifiable dans le formulaire : on conserve celles de l'API
   speakers: [],
+  stakeholders: [],
 };
 
 // Un champ = un label, l'input (children) et l'erreur éventuelle sous le champ
@@ -25,6 +31,78 @@ function Field({ label, error, children }) {
   );
 }
 
+// Liste dynamique de personnes (intervenants ou partenaires) : ajout, modification, retrait.
+// Le parent garde la liste : on lui renvoie toujours une nouvelle liste avec onChange.
+function PeopleEditor({ legend, addLabel, name, people, withJob, errors, onChange }) {
+  function add() {
+    const person = { firstname: "", lastname: "" };
+    if (withJob) person.job = "";
+    onChange([...people, person]);
+  }
+
+  function change(index, field, value) {
+    // on remplace uniquement la personne modifiée, les autres restent identiques
+    onChange(
+      people.map((p, i) => (i === index ? { ...p, [field]: value } : p)),
+    );
+  }
+
+  function remove(index) {
+    onChange(people.filter((_, i) => i !== index));
+  }
+
+  return (
+    <fieldset>
+      <legend>{legend}</legend>
+      {people.map((p, i) => (
+        <div key={i}>
+          <div className="person-row">
+            <input
+              placeholder="Prénom"
+              value={p.firstname}
+              onChange={(e) => change(i, "firstname", e.target.value)}
+            />
+            <input
+              placeholder="Nom"
+              value={p.lastname}
+              onChange={(e) => change(i, "lastname", e.target.value)}
+            />
+            {withJob && (
+              <input
+                placeholder="Poste (optionnel)"
+                value={p.job}
+                onChange={(e) => change(i, "job", e.target.value)}
+              />
+            )}
+            {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
+            <button
+              type="button"
+              className="btn btn-danger"
+              onClick={() => remove(i)}
+            >
+              Retirer
+            </button>
+          </div>
+          {/* erreurs de l'API pour cette personne : clés "speakers.0.firstname" */}
+          {errors[`${name}.${i}.firstname`] && (
+            <small className="error">
+              Prénom : {errors[`${name}.${i}.firstname`]}
+            </small>
+          )}
+          {errors[`${name}.${i}.lastname`] && (
+            <small className="error">
+              Nom : {errors[`${name}.${i}.lastname`]}
+            </small>
+          )}
+        </div>
+      ))}
+      <button type="button" className="btn add-person" onClick={add}>
+        {addLabel}
+      </button>
+    </fieldset>
+  );
+}
+
 export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
   // initial = conférence à modifier ; sinon formulaire vide
   const [form, setForm] = useState(initial || EMPTY);
@@ -33,28 +111,6 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
   function handleChange(e) {
     const { name, value } = e.target;
     setForm({ ...form, [name]: value });
-  }
-
-  function addSpeaker() {
-    setForm({
-      ...form,
-      speakers: [...form.speakers, { firstname: "", lastname: "" }],
-    });
-  }
-
-  function changeSpeaker(index, field, value) {
-    // on remplace uniquement l'intervenant modifié, les autres restent identiques
-    const speakers = form.speakers.map((s, i) =>
-      i === index ? { ...s, [field]: value } : s,
-    );
-    setForm({ ...form, speakers });
-  }
-
-  function removeSpeaker(index) {
-    setForm({
-      ...form,
-      speakers: form.speakers.filter((_, i) => i !== index),
-    });
   }
 
   function handleSubmit(e) {
@@ -97,7 +153,7 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
         <input name="duration" value={form.duration} onChange={handleChange} />
       </Field>
 
-      <div className="conf-form-colors">
+      <div className="conf-form-row">
         <Field
           label="Couleur principale"
           error={fieldErrors["design.mainColor"]}
@@ -124,46 +180,53 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
       </div>
 
       <fieldset>
-        <legend>Intervenants</legend>
-        {form.speakers.map((s, i) => (
-          <div key={i}>
-            <div className="speaker-row">
-              <input
-                placeholder="Prénom"
-                value={s.firstname}
-                onChange={(e) => changeSpeaker(i, "firstname", e.target.value)}
-              />
-              <input
-                placeholder="Nom"
-                value={s.lastname}
-                onChange={(e) => changeSpeaker(i, "lastname", e.target.value)}
-              />
-              {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
-              <button
-                type="button"
-                className="btn btn-danger"
-                onClick={() => removeSpeaker(i)}
-              >
-                Retirer
-              </button>
-            </div>
-            {/* erreurs de l'API pour cet intervenant : clés "speakers.0.firstname" */}
-            {fieldErrors[`speakers.${i}.firstname`] && (
-              <small className="error">
-                Prénom : {fieldErrors[`speakers.${i}.firstname`]}
-              </small>
-            )}
-            {fieldErrors[`speakers.${i}.lastname`] && (
-              <small className="error">
-                Nom : {fieldErrors[`speakers.${i}.lastname`]}
-              </small>
-            )}
-          </div>
-        ))}
-        <button type="button" className="btn add-speaker" onClick={addSpeaker}>
-          Ajouter un intervenant
-        </button>
+        <legend>Lieu (optionnel)</legend>
+        <Field label="Adresse" error={fieldErrors["osMap.addressl1"]}>
+          <input
+            name="addressl1"
+            value={form.addressl1}
+            onChange={handleChange}
+          />
+        </Field>
+        <Field label="Complément d'adresse" error={fieldErrors["osMap.addressl2"]}>
+          <input
+            name="addressl2"
+            value={form.addressl2}
+            onChange={handleChange}
+          />
+        </Field>
+        <div className="conf-form-row">
+          <Field label="Code postal" error={fieldErrors["osMap.postalCode"]}>
+            <input
+              name="postalCode"
+              value={form.postalCode}
+              onChange={handleChange}
+            />
+          </Field>
+          <Field label="Ville" error={fieldErrors["osMap.city"]}>
+            <input name="city" value={form.city} onChange={handleChange} />
+          </Field>
+        </div>
       </fieldset>
+
+      <PeopleEditor
+        legend="Intervenants"
+        addLabel="Ajouter un intervenant"
+        name="speakers"
+        people={form.speakers}
+        errors={fieldErrors}
+        onChange={(speakers) => setForm({ ...form, speakers })}
+      />
+
+      <PeopleEditor
+        legend="Partenaires"
+        addLabel="Ajouter un partenaire"
+        name="stakeholders"
+        people={form.stakeholders}
+        withJob
+        errors={fieldErrors}
+        onChange={(stakeholders) => setForm({ ...form, stakeholders })}
+      />
 
       <button type="submit" className="btn submit" disabled={sending}>
         {sending ? "Envoi..." : "Enregistrer"}

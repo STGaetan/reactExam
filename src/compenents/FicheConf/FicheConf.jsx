@@ -74,12 +74,15 @@ function FicheConf() {
         <p className="fiche-description">{description}</p>
         <p className="fiche-content">{content}</p>
 
-        {osMap && (
+        {/* conférence sans lieu (créée via l'admin sans adresse) : on n'affiche rien */}
+        {(osMap?.addressl1 || osMap?.city) && (
           <section className="fiche-section">
             <h2>Lieu</h2>
             <p>{osMap.addressl1}</p>
-            <p>{osMap.addressl2}</p>
-            <p>{osMap.postalCode} {osMap.city}</p>
+            {osMap.addressl2 && <p>{osMap.addressl2}</p>}
+            <p>
+              {osMap.postalCode} {osMap.city}
+            </p>
           </section>
         )}
 

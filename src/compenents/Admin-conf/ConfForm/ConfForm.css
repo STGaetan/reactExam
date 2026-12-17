@@ -42,7 +42,7 @@
   padding: 0.2rem;
 }
 
-.conf-form-colors {
+.conf-form-row {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 1rem;
@@ -63,17 +63,18 @@
   border-radius: 8px;
 }
 
-.speaker-row {
+.person-row {
   display: flex;
+  flex-wrap: wrap;
   gap: 0.5rem;
 }
 
-.speaker-row input {
-  flex: 1;
+.person-row input {
+  flex: 1 1 140px;
   min-width: 0;
 }
 
-.conf-form .add-speaker {
+.conf-form .add-person {
   align-self: flex-start;
 }
 
@@ -87,11 +88,11 @@
     padding: 1rem;
   }
 
-  .conf-form-colors {
+  .conf-form-row {
     grid-template-columns: 1fr;
   }
 
-  .speaker-row {
+  .person-row {
     flex-wrap: wrap;
   }
 }

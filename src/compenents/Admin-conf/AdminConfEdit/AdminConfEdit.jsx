@@ -24,11 +24,31 @@ function toForm(conf) {
     duration: conf.duration ?? "",
     mainColor: conf.design.mainColor,
     secondaryColor: conf.design.secondColor,
-    speakers: conf.speakers.map((s) => ({
+    addressl1: conf.osMap?.addressl1 ?? "",
+    addressl2: conf.osMap?.addressl2 ?? "",
+    postalCode: conf.osMap?.postalCode ?? "",
+    city: conf.osMap?.city ?? "",
+    coordinates: conf.osMap?.coordinates ?? [],
+    speakers: (conf.speakers ?? []).map((s) => ({
       firstname: s.firstname,
       lastname: s.lastname,
     })),
+    // img est conservée telle quelle : elle n'est pas modifiable dans le formulaire
+    stakeholders: (conf.stakeholders ?? []).map((s) => ({
+      firstname: s.firstname,
+      lastname: s.lastname,
+      job: s.job ?? "",
+      img: s.img ?? "",
+    })),
   };
+}
+
+// Un partenaire envoyé à l'API : on n'inclut job et img que s'ils sont remplis
+function cleanStakeholder({ firstname, lastname, job, img }) {
+  const person = { firstname, lastname };
+  if (job) person.job = job;
+  if (img) person.img = img;
+  return person;
 }
 
 // Valeurs du formulaire -> corps attendu par l'API
@@ -41,7 +61,15 @@ function toApi(form) {
     content: form.content,
     img: form.img,
     design: { mainColor: form.mainColor, secondColor: form.secondaryColor },
+    osMap: {
+      addressl1: form.addressl1,
+      addressl2: form.addressl2,
+      postalCode: form.postalCode,
+      city: form.city,
+      coordinates: form.coordinates,
+    },
     speakers: form.speakers,
+    stakeholders: form.stakeholders.map(cleanStakeholder),
   };
   if (form.duration) body.duration = form.duration; // champ optionnel
   return body;

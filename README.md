@@ -40,7 +40,7 @@ N'importe qui peut aussi créer un compte via la page d'inscription (il aura le 
 | Page | URL | Contenu |
 | --- | --- | --- |
 | Accueil | `/` | Liste des conférences sous forme de cartes (image, titre, date en français, description) |
-| Fiche conférence | `/conference/:id` | Détail d'une conférence (voir « État d'avancement ») |
+| Fiche conférence | `/conference/:id` | Détail complet : image, titre, date et heure en français, durée (en heures), description, contenu, lieu, intervenants et partenaires. La page prend les deux couleurs de la conférence (`design`). Lieu, intervenants et partenaires n'apparaissent que s'ils existent |
 | Connexion / Inscription | `/connexion` | Un seul formulaire à deux modes, on bascule avec le lien sous le bouton |
 | 404 | toute autre URL | Aussi affichée pour une conférence inexistante |
 
@@ -66,7 +66,10 @@ N'importe qui peut aussi créer un compte via la page d'inscription (il aura le 
 
 ### Formulaire de conférence
 
-- Champs : titre, date (`datetime-local`), description, contenu, image (URL), durée (optionnelle), deux couleurs (`input type="color"`) et une liste dynamique d'intervenants (ajout / retrait de lignes).
+- Champs : titre, date (`datetime-local`), description, contenu, image (URL), durée en heures (optionnelle) et deux couleurs (`input type="color"`).
+- Lieu (optionnel) : adresse, complément d'adresse, code postal et ville.
+- Deux listes dynamiques (ajout / retrait de lignes) : les intervenants (prénom, nom) et les partenaires (prénom, nom, poste optionnel). Elles utilisent le même composant `PeopleEditor`.
+- Les erreurs de validation de l'API sont affichées sous le champ concerné, y compris pour une ligne précise d'une liste.
 - Le même composant sert à la création et à la modification.
 - Après un enregistrement ou une suppression, un message de confirmation s'affiche et la liste est mise à jour sans rechargement de la page.
 
@@ -148,14 +151,17 @@ classe `ApiError` (héritage de `Error`).
 
 ## État d'avancement
 
-- Faits : liste des conférences, authentification complète, routes protégées, administration des conférences
-  (création, modification, suppression), administration des utilisateurs, gestion des erreurs, 404, responsive.
-- **À finir** : la fiche conférence n'affiche pour l'instant que l'image, le titre et la description. Il reste la
-  durée, le contenu, l'adresse, les intervenants, les partenaires et l'application des couleurs de la conférence.
+Toutes les fonctionnalités du sujet sont réalisées : liste des conférences, fiche complète, authentification,
+routes protégées, administration des conférences (création, modification, suppression), administration des
+utilisateurs, gestion des erreurs, 404 et responsive.
 
 ## Limites connues
 
 - L'application a été testée à la main dans le navigateur ; il n'y a pas de tests automatisés.
+- Les coordonnées GPS (`osMap.coordinates`) et les images des partenaires ne sont pas modifiables dans le formulaire :
+  à la modification d'une conférence existante, elles sont conservées telles quelles. Une conférence créée sans
+  coordonnées en a une liste vide.
+- L'image d'une conférence se saisit par URL (pas d'envoi de fichier).
 - L'API n'impose pas de longueur minimale pour les identifiants et mots de passe, le front n'ajoute pas non plus de règle.
 - ESLint signale encore quelques points (une règle sur les `setState` dans un `useEffect` du contexte, et l'export
   du hook `useAuth` dans le même fichier que le composant `AuthProvider`).
