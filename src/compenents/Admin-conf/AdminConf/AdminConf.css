@@ -5,29 +5,16 @@
 }
 
 .admin-conf h1 {
-  color: #005470;
+  color: var(--color-primary);
 }
 
-.admin-conf > a,
-.admin-conf li a,
-.admin-conf li button {
-  padding: 0.4rem 0.9rem;
-  border: none;
-  border-radius: 8px;
-  background: #005470;
-  color: #fff;
-  font: inherit;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.admin-conf > a {
-  display: inline-block;
+.admin-conf-new {
   margin-bottom: 1rem;
 }
 
 .admin-conf ul {
   list-style: none;
+  margin: 0;
   padding: 0;
   display: flex;
   flex-direction: column;
@@ -47,36 +34,22 @@
 /* le titre prend la place restante : les boutons sont poussés à droite */
 .admin-conf li span {
   flex: 1;
+  min-width: 0;
   font-weight: 600;
-}
-
-.admin-conf li button {
-  background: #b3261e;
-}
-
-.admin-conf li button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-.admin-conf .success,
-.admin-conf .error {
-  padding: 0.6rem 0.75rem;
-  border-radius: 8px;
-}
-
-.admin-conf .success {
-  background: #e6f4ea;
-  color: #1e6b34;
-}
-
-.admin-conf .error {
-  background: #fdecea;
-  color: #b3261e;
+  overflow-wrap: anywhere;
 }
 
 @media (max-width: 600px) {
+  .admin-conf {
+    margin: 1.25rem auto;
+  }
+
+  /* le titre prend toute la largeur, les boutons passent dessous */
   .admin-conf li {
     flex-wrap: wrap;
+  }
+
+  .admin-conf li span {
+    flex-basis: 100%;
   }
 }

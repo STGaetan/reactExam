@@ -3,8 +3,6 @@
   max-width: 900px;
   margin: 0 auto;
   padding: 1.5rem 1rem 3rem;
-  font-family: system-ui, sans-serif;
-  color: #222;
 }
 
 .fiche-back {
@@ -131,9 +129,12 @@
     padding-right: 1rem;
   }
 }
-.fiche-conf img {
+
+/* image principale (enfant direct) : ne touche pas aux avatars des intervenants */
+.fiche-conf > img {
   display: block;
   width: 100%;
   max-height: 320px;
   object-fit: cover;
+  border-radius: var(--radius);
 }

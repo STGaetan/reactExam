@@ -16,8 +16,13 @@ function Accueil() {
       try {
         const confs = await getConferences();
         setConferences(confs);
-      } catch (error) {
-        setError("Impossible de récupérer les conférences");
+      } catch (err) {
+        // pas de status = pas de réponse du tout : le serveur est injoignable
+        setError(
+          err.status
+            ? "Impossible de récupérer les conférences"
+            : "Serveur injoignable, réessayer plus tard",
+        );
       } finally {
         setLoading(false);
       }

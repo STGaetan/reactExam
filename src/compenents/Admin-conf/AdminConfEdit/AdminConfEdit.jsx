@@ -50,7 +50,7 @@ function toApi(form) {
 export default function AdminConfEdit() {
   const { id } = useParams(); // absent pour une création
   const { token, logout } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // permet de changer de page depuis le code
   const [initial, setInitial] = useState(null);
   const [loading, setLoading] = useState(Boolean(id));
   const [notFound, setNotFound] = useState(false);
@@ -100,7 +100,7 @@ export default function AdminConfEdit() {
   return (
     <main className="admin-conf-edit">
       <h1>{id ? "Modifier la conférence" : "Nouvelle conférence"}</h1>
-      {error && <p className="error">{error}</p>}
+      {error && <p className="alert alert-error">{error}</p>}
       <ConfForm
         initial={initial}
         onSubmit={handleSubmit}

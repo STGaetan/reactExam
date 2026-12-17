@@ -14,8 +14,13 @@ function FicheConf() {
     async function load() {
       try {
         setConference(await getConferenceById(id));
-      } catch (error) {
-        setError("Impossible de récupérer la conférence");
+      } catch (err) {
+        // pas de status = pas de réponse du tout : le serveur est injoignable
+        setError(
+          err.status
+            ? "Impossible de récupérer la conférence"
+            : "Serveur injoignable, réessayer plus tard",
+        );
       } finally {
         setLoading(false);
       }

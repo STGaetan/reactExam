@@ -50,8 +50,8 @@ export default function AdminUtilisateurs() {
     <main className="admin-users">
       <h1>Administration des utilisateurs</h1>
 
-      {message && <p className="success">{message}</p>}
-      {error && <p className="error">{error}</p>}
+      {message && <p className="alert alert-success">{message}</p>}
+      {error && <p className="alert alert-error">{error}</p>}
 
       <div className="admin-users-table">
         <table>

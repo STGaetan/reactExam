@@ -5,13 +5,11 @@
 }
 
 .admin-conf-edit h1 {
-  color: #005470;
+  color: var(--color-primary);
 }
 
-/* erreur générale (hors champ) affichée au-dessus du formulaire */
-.admin-conf-edit > .error {
-  padding: 0.6rem 0.75rem;
-  background: #fdecea;
-  color: #b3261e;
-  border-radius: 8px;
+@media (max-width: 600px) {
+  .admin-conf-edit {
+    margin: 1.25rem auto;
+  }
 }

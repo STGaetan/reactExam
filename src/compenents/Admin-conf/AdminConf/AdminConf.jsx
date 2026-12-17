@@ -48,18 +48,19 @@ export default function AdminConf() {
   return (
     <main className="admin-conf">
       <h1>Administration des conférences</h1>
-      <Link to="/admin/conferences/nouvelle">Nouvelle conférence</Link>
+      <Link to="/admin/conferences/nouvelle" className="btn admin-conf-new">Nouvelle conférence</Link>
 
-      {message && <p className="success">{message}</p>}
-      {error && <p className="error">{error}</p>}
+      {message && <p className="alert alert-success">{message}</p>}
+      {error && <p className="alert alert-error">{error}</p>}
 
       <ul>
         {conferences.map((conf) => (
           <li key={conf.id}>
             <span>{conf.title}</span>
-            <Link to={`/admin/conferences/${conf.id}`}>Modifier</Link>
+            <Link to={`/admin/conferences/${conf.id}`} className="btn">Modifier</Link>
             <button
               type="button"
+              className="btn btn-danger"
               onClick={() => handleDelete(conf)}
               disabled={deletingId === conf.id}
             >

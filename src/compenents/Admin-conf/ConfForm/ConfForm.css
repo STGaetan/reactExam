@@ -4,8 +4,8 @@
   gap: 1rem;
   padding: 1.5rem;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
 }
 
 .conf-form label {
@@ -32,7 +32,7 @@
 
 .conf-form input:focus,
 .conf-form textarea:focus {
-  outline: 2px solid #005470;
+  outline: 2px solid var(--color-primary);
   border-color: transparent;
 }
 
@@ -48,8 +48,9 @@
   gap: 1rem;
 }
 
+/* erreur affichée sous un champ */
 .conf-form .error {
-  color: #b3261e;
+  color: var(--color-danger);
   font-weight: 400;
 }
 
@@ -57,6 +58,7 @@
   display: flex;
   flex-direction: column;
   gap: 0.6rem;
+  min-width: 0;
   border: 1px solid #ccd;
   border-radius: 8px;
 }
@@ -71,20 +73,6 @@
   min-width: 0;
 }
 
-.conf-form button {
-  padding: 0.5rem 0.9rem;
-  border: none;
-  border-radius: 8px;
-  background: #005470;
-  color: #fff;
-  font: inherit;
-  cursor: pointer;
-}
-
-.speaker-row button {
-  background: #b3261e;
-}
-
 .conf-form .add-speaker {
   align-self: flex-start;
 }
@@ -94,12 +82,11 @@
   font-size: 1rem;
 }
 
-.conf-form button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 @media (max-width: 600px) {
+  .conf-form {
+    padding: 1rem;
+  }
+
   .conf-form-colors {
     grid-template-columns: 1fr;
   }

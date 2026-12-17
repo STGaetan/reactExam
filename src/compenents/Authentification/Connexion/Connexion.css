@@ -3,8 +3,8 @@
   margin: 3rem auto;
   padding: 2rem;
   background: #fff;
-  border-radius: 12px;
-  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
   display: flex;
   flex-direction: column;
   gap: 1rem;
@@ -13,7 +13,7 @@
 .connexion h1 {
   margin: 0;
   text-align: center;
-  color: #005470;
+  color: var(--color-primary);
 }
 
 .connexion form {
@@ -38,42 +38,24 @@
 }
 
 .connexion input:focus {
-  outline: 2px solid #005470;
+  outline: 2px solid var(--color-primary);
   border-color: transparent;
 }
 
-.connexion button {
-  padding: 0.65rem;
+/* le bouton pour changer de mode ressemble à un lien */
+.connexion .link-button {
+  padding: 0;
   border: none;
-  border-radius: 8px;
-  background: #005470;
-  color: #fff;
-  font-size: 1rem;
+  background: none;
+  color: var(--color-primary);
+  font: inherit;
+  text-decoration: underline;
   cursor: pointer;
 }
 
-.connexion button:hover:not(:disabled) {
-  background: #003f54;
-}
-
-.connexion button:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
-/* le bouton pour changer de mode est discret */
-.connexion > button {
-  background: none;
-  color: #005470;
-  text-decoration: underline;
-  padding: 0;
-}
-
-.connexion .error {
-  margin: 0;
-  padding: 0.6rem 0.75rem;
-  background: #fdecea;
-  color: #b3261e;
-  border-radius: 8px;
-  font-size: 0.9rem;
+@media (max-width: 600px) {
+  .connexion {
+    margin: 1.5rem 1rem;
+    padding: 1.25rem;
+  }
 }

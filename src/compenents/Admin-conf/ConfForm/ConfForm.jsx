@@ -140,7 +140,7 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
                 onChange={(e) => changeSpeaker(i, "lastname", e.target.value)}
               />
               {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
-              <button type="button" onClick={() => removeSpeaker(i)}>
+              <button type="button" className="btn btn-danger" onClick={() => removeSpeaker(i)}>
                 Retirer
               </button>
             </div>
@@ -157,12 +157,12 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
             )}
           </div>
         ))}
-        <button type="button" className="add-speaker" onClick={addSpeaker}>
+        <button type="button" className="btn add-speaker" onClick={addSpeaker}>
           Ajouter un intervenant
         </button>
       </fieldset>
 
-      <button type="submit" className="submit" disabled={sending}>
+      <button type="submit" className="btn submit" disabled={sending}>
         {sending ? "Envoi..." : "Enregistrer"}
       </button>
     </form>

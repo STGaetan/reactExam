@@ -6,7 +6,7 @@ import "./Connexion.css";
 
 export default function Connexion() {
   const { saveSession } = useAuth();
-  const navigate = useNavigate();
+  const navigate = useNavigate(); // permet de changer de page depuis le code
   const [mode, setMode] = useState("login");
   const [id, setId] = useState("");
   const [password, setPassword] = useState("");
@@ -49,8 +49,8 @@ export default function Connexion() {
             required
           />
         </label>
-        {error && <p className="error">{error}</p>}
-        <button type="submit" disabled={sending}>
+        {error && <p className="alert alert-error">{error}</p>}
+        <button type="submit" className="btn" disabled={sending}>
           {sending
             ? "Envoi en cours..."
             : mode === "login"
@@ -60,6 +60,7 @@ export default function Connexion() {
       </form>
       <button
         type="button"
+        className="link-button"
         onClick={() => setMode(mode === "login" ? "signup" : "login")}
       >
         {mode === "login" ? "Pas encore inscrit ?" : "Déjà inscrit ?"}
