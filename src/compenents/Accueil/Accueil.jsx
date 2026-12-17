@@ -2,6 +2,7 @@
 Chaque carte mène à la fiche détaillée. en utilisant l'api*/
 
 import "./Accueil.css";
+import CardConf from "./CardConf/CardConf.jsx";
 import { useEffect, useState } from "react";
 import { getConferences } from "../../service/Api-conf";
 
@@ -33,7 +34,7 @@ function Accueil() {
       <ul>
         {conferences.map((conf) => (
           <li key={conf.id}>
-            <Fiche-conf conference={conf} />
+            <CardConf conference={conf} />
           </li>
         ))}
       </ul>

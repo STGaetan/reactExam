@@ -1,0 +1,44 @@
+.conference-card {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid #e3e3e3;
+  border-radius: 8px;
+  background: #fff;
+  color: #222;
+  text-decoration: none;
+  font-family: system-ui, sans-serif;
+  transition: box-shadow 0.2s, transform 0.2s;
+}
+
+.conference-card:hover {
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  transform: translateY(-3px);
+}
+
+.conference-card img {
+  display: block;
+  width: 100%;
+  height: 160px;
+  object-fit: cover;
+  background: #f0f0f0; /* fond visible si l'image tarde à charger */
+}
+
+.conference-card h2 {
+  margin: 1rem 1rem 0.25rem;
+  font-size: 1.15rem;
+}
+
+.conference-card p {
+  margin: 0 1rem 1rem;
+  color: #666;
+  font-size: 0.95rem;
+}
+
+/* Première <p> = la date */
+.conference-card h2 + p {
+  margin-bottom: 0.5rem;
+  font-size: 0.85rem;
+  color: #888;
+}
