@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useState } from "react";
-import { getIsAdmin } from "../../service/Api-conf.js";
+import { getIsAdmin } from "../../../service/Api-conf.js";
 
 // Context : partage token, login et statut admin avec toute l'app sans passer de props
 const AuthContext = createContext();

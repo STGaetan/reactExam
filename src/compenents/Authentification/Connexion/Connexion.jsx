@@ -1,7 +1,7 @@
 import { useState } from "react";
-import { useAuth } from "./Authentification.jsx";
+import { useAuth } from "../AuthContext/AuthContext.jsx";
 import { useNavigate } from "react-router-dom";
-import { login, signup } from "../../service/Api-conf.js";
+import { login, signup } from "../../../service/Api-conf.js";
 import "./Connexion.css";
 
 export default function Connexion() {

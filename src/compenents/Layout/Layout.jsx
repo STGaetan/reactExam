@@ -1,4 +1,4 @@
-import { useAuth } from "../Authentification/Authentification.jsx";
+import { useAuth } from "../Authentification/AuthContext/AuthContext.jsx";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import "./Layout.css";
 

@@ -1,6 +1,6 @@
 import { Navigate, Outlet } from "react-router-dom";
-import { useAuth } from "./Authentification.jsx";
-import NotFound from "../Not-found/Not-found.jsx";
+import { useAuth } from "../AuthContext/AuthContext.jsx";
+import NotFound from "../../Not-found/Not-found.jsx";
 
 // Garde pour les pages admin. Navigate : redirige vers une autre page
 export default function RequireAdmin() {

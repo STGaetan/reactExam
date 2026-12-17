@@ -1,10 +1,10 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import {
   getConferences,
   deleteConference,
-} from "../../service/Api-conf.js";
-import { useAuth } from "../Authentification/Authentification.jsx";
+} from "../../../service/Api-conf.js";
+import { useAuth } from "../../Authentification/AuthContext/AuthContext.jsx";
 import "./AdminConf.css";
 
 export default function AdminConf() {
@@ -12,7 +12,9 @@ export default function AdminConf() {
   const [conferences, setConferences] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
-  const [message, setMessage] = useState(null);
+  // location.state : donnée passée par navigate() depuis la page du formulaire
+  const location = useLocation();
+  const [message, setMessage] = useState(location.state?.message ?? null);
   const [deletingId, setDeletingId] = useState(null); // conférence en cours de suppression
 
   useEffect(() => {

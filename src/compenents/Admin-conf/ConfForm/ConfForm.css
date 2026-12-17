@@ -1,0 +1,110 @@
+.conf-form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+}
+
+.conf-form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.conf-form input,
+.conf-form textarea {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font: inherit;
+  font-weight: 400;
+}
+
+.conf-form textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+.conf-form input:focus,
+.conf-form textarea:focus {
+  outline: 2px solid #005470;
+  border-color: transparent;
+}
+
+.conf-form input[type="color"] {
+  width: 100%;
+  height: 2.5rem;
+  padding: 0.2rem;
+}
+
+.conf-form-colors {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+}
+
+.conf-form .error {
+  color: #b3261e;
+  font-weight: 400;
+}
+
+.conf-form fieldset {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+}
+
+.speaker-row {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.speaker-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.conf-form button {
+  padding: 0.5rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #005470;
+  color: #fff;
+  font: inherit;
+  cursor: pointer;
+}
+
+.speaker-row button {
+  background: #b3261e;
+}
+
+.conf-form .add-speaker {
+  align-self: flex-start;
+}
+
+.conf-form .submit {
+  padding: 0.7rem;
+  font-size: 1rem;
+}
+
+.conf-form button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+@media (max-width: 600px) {
+  .conf-form-colors {
+    grid-template-columns: 1fr;
+  }
+
+  .speaker-row {
+    flex-wrap: wrap;
+  }
+}

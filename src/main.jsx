@@ -7,11 +7,11 @@ import Layout from "./compenents/Layout/Layout";
 import Accueil from "./compenents/Accueil/Accueil";
 import FicheConf from "./compenents/FicheConf/FicheConf";
 import NotFound from "./compenents/Not-found/Not-found";
-import { AuthProvider } from "./compenents/Authentification/Authentification";
-import Connexion from "./compenents/Authentification/Connexion";
-import RequireAdmin from "./compenents/Authentification/RequireAdmin";
-import AdminConf from "./compenents/Admin-conf/AdminConf";
-import AdminConfEdit from "./compenents/Admin-conf/AdminConfEdit";
+import { AuthProvider } from "./compenents/Authentification/AuthContext/AuthContext";
+import Connexion from "./compenents/Authentification/Connexion/Connexion";
+import RequireAdmin from "./compenents/Authentification/RequireAdmin/RequireAdmin";
+import AdminConf from "./compenents/Admin-conf/AdminConf/AdminConf";
+import AdminConfEdit from "./compenents/Admin-conf/AdminConfEdit/AdminConfEdit";
 
 const router = createBrowserRouter([
   {
