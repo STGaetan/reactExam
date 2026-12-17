@@ -9,6 +9,9 @@ import FicheConf from "./compenents/FicheConf/FicheConf";
 import NotFound from "./compenents/Not-found/Not-found";
 import { AuthProvider } from "./compenents/Authentification/Authentification";
 import Connexion from "./compenents/Authentification/Connexion";
+import RequireAdmin from "./compenents/Authentification/RequireAdmin";
+import AdminConf from "./compenents/Admin-conf/AdminConf";
+import AdminConfEdit from "./compenents/Admin-conf/AdminConfEdit";
 
 const router = createBrowserRouter([
   {
@@ -17,8 +20,18 @@ const router = createBrowserRouter([
     children: [
       { index: true, element: <Accueil /> },
       { path: "conference/:id", element: <FicheConf /> },
-      { path: "*", element: <NotFound /> },
       { path: "connexion", element: <Connexion /> },
+      // Route sans path : elle sert de garde pour toutes ses routes enfants
+      {
+        element: <RequireAdmin />,
+        children: [
+          { path: "admin/conferences", element: <AdminConf /> },
+          { path: "admin/utilisateurs", element: <p>Admin utilisateurs</p> },
+          { path: "admin/conferences/:id", element: <AdminConfEdit /> },
+          { path: "admin/conferences/nouvelle", element: <AdminConfEdit /> },
+        ],
+      },
+      { path: "*", element: <NotFound /> },
     ],
   },
 ]);

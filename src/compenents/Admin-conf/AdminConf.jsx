@@ -1,0 +1,71 @@
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import {
+  getConferences,
+  deleteConference,
+} from "../../service/Api-conf.js";
+import { useAuth } from "../Authentification/Authentification.jsx";
+import "./AdminConf.css";
+
+export default function AdminConf() {
+  const { token, logout } = useAuth();
+  const [conferences, setConferences] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [message, setMessage] = useState(null);
+  const [deletingId, setDeletingId] = useState(null); // conférence en cours de suppression
+
+  useEffect(() => {
+    getConferences()
+      .then(setConferences)
+      .catch(() => setError("Impossible de récupérer les conférences"))
+      .finally(() => setLoading(false));
+  }, []);
+
+  async function handleDelete(conf) {
+    // window.confirm : boîte de dialogue native du navigateur (OK / Annuler)
+    if (!window.confirm(`Supprimer « ${conf.title} » ?`)) return;
+    setDeletingId(conf.id);
+    setMessage(null);
+    setError(null);
+    try {
+      await deleteConference(token, conf.id);
+      setConferences(conferences.filter((c) => c.id !== conf.id));
+      setMessage(`« ${conf.title} » supprimée`);
+    } catch (err) {
+      if (err.status === 401) logout();
+      else if (!err.status) setError("Impossible de contacter le serveur");
+      else setError(err.message);
+    } finally {
+      setDeletingId(null);
+    }
+  }
+
+  if (loading) return <p>Chargement...</p>;
+
+  return (
+    <main className="admin-conf">
+      <h1>Administration des conférences</h1>
+      <Link to="/admin/conferences/nouvelle">Nouvelle conférence</Link>
+
+      {message && <p className="success">{message}</p>}
+      {error && <p className="error">{error}</p>}
+
+      <ul>
+        {conferences.map((conf) => (
+          <li key={conf.id}>
+            <span>{conf.title}</span>
+            <Link to={`/admin/conferences/${conf.id}`}>Modifier</Link>
+            <button
+              type="button"
+              onClick={() => handleDelete(conf)}
+              disabled={deletingId === conf.id}
+            >
+              {deletingId === conf.id ? "Suppression..." : "Supprimer"}
+            </button>
+          </li>
+        ))}
+      </ul>
+    </main>
+  );
+}

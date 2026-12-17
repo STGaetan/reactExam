@@ -52,12 +52,39 @@ async function post(path, body) {
 export const login = (id, password) => post("/login", { id, password });
 export const signup = (id, password) => post("/signup", { id, password });
 
-// Pour les routes protégées : même chose que fetch, mais avec le token
-export async function getIsAdmin(token) {
-  const res = await fetch(`${BASE}/isadmin`, {
-    headers: { Authorization: `Bearer ${token}` },
+// Fonction commune pour les routes protégées, ajoute le token dans le header Authorization et le body en JSON si besoin.
+async function authRequest(method, path, token, body) {
+  const res = await fetch(`${BASE}${path}`, {
+    method,
+    headers: {
+      Authorization: `Bearer ${token}`,
+      "Content-Type": "application/json",
+    },
+    body: body ? JSON.stringify(body) : undefined,
   });
+  // Certaines réponses (ex : DELETE) peuvent être vides : on lit le texte avant de parser
+  const text = await res.text();
+  const data = text ? JSON.parse(text) : null;
   if (!res.ok)
-    throw new ApiError({ status: res.status, message: `HTTP ${res.status}` });
-  return res.json();
+    throw new ApiError(
+      data ?? { status: res.status, message: `HTTP ${res.status}` },
+    );
+  return data;
 }
+
+export const getIsAdmin = (token) => authRequest("GET", "/isadmin", token);
+
+// Conférences (admin)
+export const createConference = (token, conf) =>
+  authRequest("POST", "/conference", token, conf);
+export const updateConference = (token, id, conf) =>
+  authRequest("PATCH", `/conference/${encodeURIComponent(id)}`, token, conf);
+export const deleteConference = (token, id) =>
+  authRequest("DELETE", `/conference/${encodeURIComponent(id)}`, token);
+
+// Utilisateurs (admin)
+export const getUsers = (token) => authRequest("GET", "/users", token);
+export const setUserType = (token, id, newType) =>
+  authRequest("PATCH", `/usertype/${encodeURIComponent(id)}`, token, {
+    newType,
+  });

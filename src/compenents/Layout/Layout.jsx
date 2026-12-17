@@ -1,7 +1,10 @@
+import { useAuth } from "../Authentification/Authentification.jsx";
 import { Link, NavLink, Outlet } from "react-router-dom";
 import "./Layout.css";
 
 function Layout() {
+  const { token, logout, isAdmin } = useAuth();
+
   return (
     <div className="layout">
       <header className="layout-header">
@@ -9,10 +12,14 @@ function Layout() {
           CyberConf
         </Link>
         <nav className="layout-nav">
-          {/* NavLink : comme Link, mais ajoute la classe "active" sur la page courante */}
-          <NavLink to="/" end>
-            Accueil
-          </NavLink>
+          {isAdmin && <NavLink to="/admin/conferences">Admin</NavLink>}
+          {token ? (
+            <button type="button" onClick={logout}>
+              Déconnexion
+            </button>
+          ) : (
+            <NavLink to="/connexion">Connexion</NavLink>
+          )}
         </nav>
       </header>
 

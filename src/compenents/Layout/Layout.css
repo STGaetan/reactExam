@@ -44,16 +44,22 @@ body {
   gap: 0.5rem;
 }
 
-.layout-nav a {
+.layout-nav a,
+.layout-nav button {
   padding: 0.4rem 0.9rem;
+  border: none;
   border-radius: 999px;
+  background: none;
   color: #fff;
+  font: inherit;
   text-decoration: none;
+  cursor: pointer;
   opacity: 0.85;
   transition: background 0.2s, opacity 0.2s;
 }
 
-.layout-nav a:hover {
+.layout-nav a:hover,
+.layout-nav button:hover {
   background: rgba(255, 255, 255, 0.15);
   opacity: 1;
 }

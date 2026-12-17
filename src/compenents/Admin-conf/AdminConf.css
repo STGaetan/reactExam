@@ -1,0 +1,82 @@
+.admin-conf {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 0 1rem;
+}
+
+.admin-conf h1 {
+  color: #005470;
+}
+
+.admin-conf > a,
+.admin-conf li a,
+.admin-conf li button {
+  padding: 0.4rem 0.9rem;
+  border: none;
+  border-radius: 8px;
+  background: #005470;
+  color: #fff;
+  font: inherit;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.admin-conf > a {
+  display: inline-block;
+  margin-bottom: 1rem;
+}
+
+.admin-conf ul {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.admin-conf li {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+  border-radius: 10px;
+  box-shadow: 0 1px 6px rgba(0, 0, 0, 0.08);
+}
+
+/* le titre prend la place restante : les boutons sont poussés à droite */
+.admin-conf li span {
+  flex: 1;
+  font-weight: 600;
+}
+
+.admin-conf li button {
+  background: #b3261e;
+}
+
+.admin-conf li button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.admin-conf .success,
+.admin-conf .error {
+  padding: 0.6rem 0.75rem;
+  border-radius: 8px;
+}
+
+.admin-conf .success {
+  background: #e6f4ea;
+  color: #1e6b34;
+}
+
+.admin-conf .error {
+  background: #fdecea;
+  color: #b3261e;
+}
+
+@media (max-width: 600px) {
+  .admin-conf li {
+    flex-wrap: wrap;
+  }
+}
