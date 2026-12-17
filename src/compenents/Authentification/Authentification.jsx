@@ -1,11 +1,9 @@
-import { createContext, useState } from "react";
+import { createContext, useContext, useState } from "react";
 
 const AuthContext = createContext();
 
 export function AuthProvider({ children }) {
-  const [token, setToken] = useState(() => {
-    return localStorage.getItem("token");
-  });
+  const [token, setToken] = useState(() => localStorage.getItem("token"));
   const [userLogin, setUserLogin] = useState(() =>
     localStorage.getItem("login"),
   );

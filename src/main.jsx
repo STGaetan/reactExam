@@ -7,6 +7,8 @@ import Layout from "./compenents/Layout/Layout";
 import Accueil from "./compenents/Accueil/Accueil";
 import FicheConf from "./compenents/FicheConf/FicheConf";
 import NotFound from "./compenents/Not-found/Not-found";
+import { AuthProvider } from "./compenents/Authentification/Authentification";
+import Connexion from "./compenents/Authentification/Connexion";
 
 const router = createBrowserRouter([
   {
@@ -16,12 +18,15 @@ const router = createBrowserRouter([
       { index: true, element: <Accueil /> },
       { path: "conference/:id", element: <FicheConf /> },
       { path: "*", element: <NotFound /> },
+      { path: "connexion", element: <Connexion /> },
     ],
   },
 ]);
 
 createRoot(document.getElementById("root")).render(
   <StrictMode>
-    <RouterProvider router={router} />
+    <AuthProvider>
+      <RouterProvider router={router} />
+    </AuthProvider>
   </StrictMode>,
 );

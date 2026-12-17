@@ -1,0 +1,79 @@
+.connexion {
+  max-width: 380px;
+  margin: 3rem auto;
+  padding: 2rem;
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.connexion h1 {
+  margin: 0;
+  text-align: center;
+  color: #005470;
+}
+
+.connexion form {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.connexion label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.connexion input {
+  padding: 0.6rem 0.75rem;
+  border: 1px solid #ccd;
+  border-radius: 8px;
+  font-size: 1rem;
+}
+
+.connexion input:focus {
+  outline: 2px solid #005470;
+  border-color: transparent;
+}
+
+.connexion button {
+  padding: 0.65rem;
+  border: none;
+  border-radius: 8px;
+  background: #005470;
+  color: #fff;
+  font-size: 1rem;
+  cursor: pointer;
+}
+
+.connexion button:hover:not(:disabled) {
+  background: #003f54;
+}
+
+.connexion button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* le bouton pour changer de mode est discret */
+.connexion > button {
+  background: none;
+  color: #005470;
+  text-decoration: underline;
+  padding: 0;
+}
+
+.connexion .error {
+  margin: 0;
+  padding: 0.6rem 0.75rem;
+  background: #fdecea;
+  color: #b3261e;
+  border-radius: 8px;
+  font-size: 0.9rem;
+}

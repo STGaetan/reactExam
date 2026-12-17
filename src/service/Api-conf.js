@@ -51,3 +51,13 @@ async function post(path, body) {
 
 export const login = (id, password) => post("/login", { id, password });
 export const signup = (id, password) => post("/signup", { id, password });
+
+// Pour les routes protégées : même chose que fetch, mais avec le token
+export async function getIsAdmin(token) {
+  const res = await fetch(`${BASE}/isadmin`, {
+    headers: { Authorization: `Bearer ${token}` },
+  });
+  if (!res.ok)
+    throw new ApiError({ status: res.status, message: `HTTP ${res.status}` });
+  return res.json();
+}
