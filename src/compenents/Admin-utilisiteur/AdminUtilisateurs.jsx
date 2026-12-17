@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
-import { getUsers, setUserType } from "../../../service/Api-conf.js";
-import { useAuth } from "../../Authentification/AuthContext/AuthContext.jsx";
+import { getUsers, setUserType } from "../../service/Api-conf.js";
+import { useAuth } from "../Authentification/AuthContext/AuthContext.jsx";
 import "./AdminUtilisateurs.css";
 
 export default function AdminUtilisateurs() {

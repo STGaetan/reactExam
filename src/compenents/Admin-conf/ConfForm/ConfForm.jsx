@@ -86,23 +86,22 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
       </Field>
 
       <Field label="Contenu" error={fieldErrors.content}>
-        <textarea
-          name="content"
-          value={form.content}
-          onChange={handleChange}
-        />
+        <textarea name="content" value={form.content} onChange={handleChange} />
       </Field>
 
       <Field label="Image (URL)" error={fieldErrors.img}>
         <input name="img" value={form.img} onChange={handleChange} />
       </Field>
 
-      <Field label="Durée (optionnel)" error={fieldErrors.duration}>
+      <Field label="Durée en heures (optionnel)" error={fieldErrors.duration}>
         <input name="duration" value={form.duration} onChange={handleChange} />
       </Field>
 
       <div className="conf-form-colors">
-        <Field label="Couleur principale" error={fieldErrors["design.mainColor"]}>
+        <Field
+          label="Couleur principale"
+          error={fieldErrors["design.mainColor"]}
+        >
           <input
             type="color"
             name="mainColor"
@@ -140,7 +139,11 @@ export default function ConfForm({ initial, onSubmit, sending, fieldErrors }) {
                 onChange={(e) => changeSpeaker(i, "lastname", e.target.value)}
               />
               {/* type="button" : sinon un bouton dans un form enverrait le formulaire */}
-              <button type="button" className="btn btn-danger" onClick={() => removeSpeaker(i)}>
+              <button
+                type="button"
+                className="btn btn-danger"
+                onClick={() => removeSpeaker(i)}
+              >
                 Retirer
               </button>
             </div>

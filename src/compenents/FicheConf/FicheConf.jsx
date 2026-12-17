@@ -1,5 +1,5 @@
 import { useEffect, useState } from "react";
-import { useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { getConferenceById } from "../../service/Api-conf";
 import "./FicheConf.css";
 import NotFound from "../Not-found/Not-found";
@@ -32,12 +32,86 @@ function FicheConf() {
   if (error) return <p>{error}</p>;
   if (!conference) return <NotFound />;
 
+  const {
+    title,
+    date,
+    description,
+    content,
+    img,
+    duration,
+    osMap,
+    speakers,
+    stakeholders,
+    design,
+  } = conference;
+
+  // date complète en français, avec l'heure
+  const dateFr = new Date(date).toLocaleString("fr-FR", {
+    dateStyle: "full",
+    timeStyle: "short",
+  });
+
   return (
-    <main className="fiche-conf">
-      <img src={conference.img} alt={conference.title} />
-      <h1>{conference.title}</h1>
-      <p>{conference.description}</p>
-    </main>
+  // On passe les couleurs de l'API au CSS : le CSS les lit avec var(--main-color)
+  <main
+    className="fiche-conf"
+    style={{ "--main-color": design.mainColor, "--second-color": design.secondColor }}
+  >
+    <Link to="/" className="fiche-back">← Retour aux conférences</Link>
+
+    <article className="fiche-card">
+      <img className="fiche-img" src={img} alt={title} />
+
+      <header className="fiche-header">
+        <h1>{title}</h1>
+        <p className="fiche-meta">
+          <span>{dateFr}</span>
+          {duration && <span>Durée : {duration} h</span>}
+        </p>
+      </header>
+
+      <div className="fiche-body">
+        <p className="fiche-description">{description}</p>
+        <p className="fiche-content">{content}</p>
+
+        {osMap && (
+          <section className="fiche-section">
+            <h2>Lieu</h2>
+            <p>{osMap.addressl1}</p>
+            <p>{osMap.addressl2}</p>
+            <p>{osMap.postalCode} {osMap.city}</p>
+          </section>
+        )}
+
+        <PeopleSection title="Intervenants" people={speakers} />
+        <PeopleSection title="Partenaires" people={stakeholders} />
+      </div>
+    </article>
+  </main>
+  );
+}
+
+// Liste de personnes (intervenants ou partenaires). N'affiche rien si la liste est vide ou absente.
+function PeopleSection({ title, people }) {
+  if (!people?.length) return null;
+
+  return (
+    <section className="fiche-section">
+      <h2>{title}</h2>
+      <ul className="fiche-people">
+        {people.map((p) => (
+          <li key={p._id}>
+            {p.img && <img src={p.img} alt="" />}
+            <div>
+              <strong>
+                {p.firstname} {p.lastname}
+              </strong>
+              {p.job && <span className="fiche-job">{p.job}</span>}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

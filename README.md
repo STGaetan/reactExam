@@ -103,8 +103,7 @@ src/
     │   ├── AdminConf/            Liste + suppression
     │   ├── AdminConfEdit/        Page création / modification (chargement, envoi, erreurs)
     │   └── ConfForm/             Formulaire réutilisable
-    └── Admin-utilisiteur/
-        └── AdminUtilisateurs/    Tableau des utilisateurs
+    └── Admin-utilisiteur/            Tableau des utilisateurs (AdminUtilisateurs.jsx + .css)
 ```
 
 Chaque composant a son propre dossier, avec son fichier `.jsx` et son fichier `.css`.
