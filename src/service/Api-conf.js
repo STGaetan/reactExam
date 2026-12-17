@@ -1,20 +1,17 @@
-// recuperer l'api pour les conférences http://localhost:4555
-
-const BASE = "http://localhost:4555/conferences";
+// URL de l'API définie à un seul endroit
+const BASE = "http://localhost:4555";
 
 export async function getConferences() {
-  const res = await fetch(BASE);
+  const res = await fetch(`${BASE}/conferences`);
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
   return res.json();
 }
 
-// Récupère une conférence par son id.
-// On passe par le filtre `?id=` car l'API renvoie 404 sur `/conferences/:id`.
-// Ce filtre renvoie un tableau : on prend le premier élément.
-// Retourne `null` si l'id n'existe pas (→ page 404), alors qu'une erreur
+// Retourne `null` si l'id n'existe pas (→ page 404),
+// alors qu'une erreur réseau ou serveur lève une exception : les deux cas restent distincts.
 export async function getConferenceById(id) {
-  const res = await fetch(`${BASE}?id=${encodeURIComponent(id)}`);
+  const res = await fetch(`${BASE}/conference/${encodeURIComponent(id)}`);
+  if (res.status === 404) return null;
   if (!res.ok) throw new Error(`HTTP ${res.status}`);
-  const [conf] = await res.json();
-  return conf ?? null; // null → afficher la page 404
+  return res.json();
 }

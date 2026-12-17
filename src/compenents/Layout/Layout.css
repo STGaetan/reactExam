@@ -1,0 +1,87 @@
+:root {
+  --layout-bg: #f7f7fb;
+  --layout-ink: #222;
+  --layout-accent: #005470;
+}
+
+body {
+  margin: 0;
+  background: var(--layout-bg);
+  color: var(--layout-ink);
+  font-family: system-ui, sans-serif;
+}
+
+/* Colonne pleine hauteur : le footer reste en bas même si la page est courte */
+.layout {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.layout-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.9rem 2rem;
+  background: var(--layout-accent);
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.layout-brand {
+  color: #fff;
+  font-size: 1.3rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-decoration: none;
+}
+
+.layout-nav {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.layout-nav a {
+  padding: 0.4rem 0.9rem;
+  border-radius: 999px;
+  color: #fff;
+  text-decoration: none;
+  opacity: 0.85;
+  transition: background 0.2s, opacity 0.2s;
+}
+
+.layout-nav a:hover {
+  background: rgba(255, 255, 255, 0.15);
+  opacity: 1;
+}
+
+.layout-nav a.active {
+  background: rgba(255, 255, 255, 0.25);
+  opacity: 1;
+}
+
+.layout-content {
+  flex: 1;
+}
+
+.layout-footer {
+  padding: 1.2rem 2rem;
+  text-align: center;
+  font-size: 0.85rem;
+  color: #777;
+  border-top: 1px solid #e3e3e3;
+  background: #fff;
+}
+
+.layout-footer p {
+  margin: 0;
+}
+
+@media (max-width: 600px) {
+  .layout-header {
+    padding: 0.8rem 1rem;
+  }
+}
